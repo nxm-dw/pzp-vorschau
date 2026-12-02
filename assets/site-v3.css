@@ -53,3 +53,27 @@
 
 /* Partnerkarten: Namensfeld auf dem Foto bleibt dunkel mit heller Schrift */
 .v3 [data-bg] .pkarte-text { --grau: #c9c9cd; background: rgba(16,16,17,.84); }
+
+/* Kopf-Logo V3: Zusatz als Text in lesbarer Größe (Kundenwunsch 02.12.2026) */
+.v3 .logo-neu { display: flex; align-items: center; gap: 14px; color: var(--weiss); text-decoration: none; }
+.v3 .logo-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3 .logo-neu .logo-name { height: 14px; width: auto; }
+.v3 .logo-neu .logo-zeichen { height: 54px; width: auto; }
+.v3 .logo-zusatz { font-family: Inter, sans-serif; font-size: .9rem; line-height: 1; font-weight: 500; letter-spacing: .05em; white-space: nowrap; }
+.v3 .logo-zusatz > span { margin: 0 .35em; }
+@media (max-width: 640px) {
+  .v3 .logo-neu { gap: 8px; }
+  .v3 .logo-text { gap: 6px; }
+  .v3 .logo-neu .logo-name { height: 8.5px; }
+  .v3 .logo-neu .logo-zeichen { height: 34px; }
+  .v3 .logo-zusatz { font-size: .6875rem; letter-spacing: 0; }
+}
+@media (max-width: 380px) { .v3 .logo-neu .logo-zeichen { display: none; } }
+/* Das Logo ist breiter als das Bildlogo: Knopf „Erstgespräch“ früher ausblenden, sonst läuft der Kopf über */
+@media (min-width: 1101px) and (max-width: 1290px) { .v3 .kopf-cta { display: none; } }
+
+/* Hero ohne Info-Leiste: Foto bis zum unteren Rand, kein leerer Streifen */
+@media (min-width: 1101px) {
+  .v3 .held-seite.held-start { padding-bottom: 72px; }
+  .v3 .held-seite.held-start .held-foto { bottom: 0; }
+}
