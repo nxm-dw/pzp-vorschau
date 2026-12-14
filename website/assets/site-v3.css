@@ -1,0 +1,79 @@
+/* PZP · Variante 3 (11.11.2026): wie Variante 2, lädt nach site-v2.css und gilt nur für body.v3
+   - wo in Variante 2 ein Hintergrundbild liegt ([data-bg]), ist die Sektion hell in Creme, das Bild liegt schwach darüber
+   - Boxen dort weiß durchscheinend und eckig, Striche dunkel (Gelb ist auf Creme nicht sichtbar)
+   - Akzentwörter auf Creme schlicht dunkel, ohne Marker oder Unterstreichung (kein Gold, das kommt in der CI nicht vor); markiert wird nur mit dem senkrechten Strich davor */
+
+.v3 { --creme: #f4efe4; }
+
+.v3 [data-bg] {
+  background: var(--creme); color: var(--dunkel);
+  --fokus: var(--dunkel); --trenn: rgba(16,16,17,.14); --grau: #4a4a4f;
+}
+/* Bild wie in Variante 2 fest im Fenster, auf Creme abgedunkelt eingemischt, oben und unten weich in Creme */
+.v3 [data-bg]::before { opacity: .16; mix-blend-mode: multiply; }
+.v3 [data-bg="linien"]::before { filter: invert(1); opacity: .22; }
+.v3 [data-bg]::after { background: linear-gradient(180deg, var(--creme) 0%, transparent 18%, transparent 82%, var(--creme) 100%); }
+
+/* Akzent und Striche */
+.v3 [data-bg] .akz { color: inherit; }
+.v3 [data-bg] .gross-h2, .v3 [data-bg] .split-panel h2 { border-left-color: var(--dunkel); }
+.v3 [data-bg] .ort::before { background: var(--dunkel); }
+.v3 [data-bg] .textlink { border-left-color: var(--dunkel); }
+
+/* Boxen: weiß, eckig, feiner Rand */
+.v3 [data-bg] :is(.karte, .karte-klein, .wkarte, .zkarte, .textkarte, .phase-karte):not([class*="gelb"]),
+.v3 #leistungen .karte {
+  background: rgba(255,255,255,.42); color: var(--dunkel); border: 1px solid rgba(16,16,17,.14); --trenn: rgba(16,16,17,.12); --fokus: var(--dunkel);
+  box-shadow: none; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.v3 [data-bg] :is(.karte, .wkarte, .phase-karte) p,
+.v3 [data-bg] .phase-karte span:not(.phase-nr):not(.eck-pfeil) { color: var(--grau); }
+.v3 [data-bg] :is(.karte-gelb, .w-mehr) { background: var(--gelb); }
+@media (hover: hover) {
+  .v3 [data-bg] .karte:has(.karte-link):hover, .v3 [data-bg] .phase-karte:hover,
+  .v3 #leistungen .karte:has(.karte-link):hover { border-color: var(--dunkel); box-shadow: 0 18px 40px rgba(16,16,17,.08); }
+}
+.v3 [data-bg] .tag { color: var(--dunkel); border-color: rgba(16,16,17,.35); }
+.v3 [data-bg] .tag:hover { background: var(--dunkel); color: var(--weiss); border-color: var(--dunkel); }
+.v3 [data-bg] .w-raute .h { stroke: #e4e1d8; }
+.v3 [data-bg] .wkarte:hover .w-raute .g { stroke: var(--dunkel); }
+.v3 [data-bg] .aufzaehlung li::before { border-color: var(--dunkel); }
+.v3 [data-bg] .pill-gelb { --fokus: var(--dunkel); }
+.v3 [data-bg] .pill-gelb:hover { background: var(--dunkel); color: var(--weiss); }
+
+/* Kontakt: Textfeld neben dem Foto bleibt dunkel */
+.v3 [data-bg] .split-dunkel .split-panel { background: var(--dunkel); color: var(--weiss); --fokus: var(--gelb); }
+.v3 [data-bg] .split-dunkel .split-panel h2 { border-left-color: var(--gelb); }
+.v3 [data-bg] .split-dunkel .akz { color: var(--gelb); }
+
+/* Abstand oben, wenn die helle Sektion direkt auf eine dunkle folgt (site.css nimmt ihn bei .hell + .hell weg) */
+.v3 .abschnitt[data-bg]:not([data-bg] + [data-bg]) { padding-top: clamp(64px, 7vw, 112px); }
+/* ebenso, wenn eine dunkle Sektion auf eine helle folgt (site-v2.css setzt ihn dort auf 0) */
+.v3 .abschnitt[data-bg] + .abschnitt.abschnitt:not([data-bg]) { padding-top: clamp(64px, 7vw, 112px); }
+
+/* Partnerkarten: Namensfeld auf dem Foto bleibt dunkel mit heller Schrift */
+.v3 [data-bg] .pkarte-text { --grau: #c9c9cd; background: rgba(16,16,17,.84); }
+
+/* Kopf-Logo V3: Zusatz als Text in lesbarer Größe (Kundenwunsch 02.12.2026) */
+.v3 .logo-neu { display: flex; align-items: center; gap: 14px; color: var(--weiss); text-decoration: none; }
+.v3 .logo-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3 .logo-neu .logo-name { height: 14px; width: auto; }
+.v3 .logo-neu .logo-zeichen { height: 54px; width: auto; }
+.v3 .logo-zusatz { font-family: Inter, sans-serif; font-size: .9rem; line-height: 1; font-weight: 500; letter-spacing: .05em; white-space: nowrap; }
+.v3 .logo-zusatz > span { margin: 0 .35em; }
+@media (max-width: 640px) {
+  .v3 .logo-neu { gap: 8px; }
+  .v3 .logo-text { gap: 6px; }
+  .v3 .logo-neu .logo-name { height: 8.5px; }
+  .v3 .logo-neu .logo-zeichen { height: 34px; }
+  .v3 .logo-zusatz { font-size: .6875rem; letter-spacing: 0; }
+}
+@media (max-width: 380px) { .v3 .logo-neu .logo-zeichen { display: none; } }
+/* Das Logo ist breiter als das Bildlogo: Knopf „Erstgespräch“ früher ausblenden, sonst läuft der Kopf über */
+@media (min-width: 1101px) and (max-width: 1290px) { .v3 .kopf-cta { display: none; } }
+
+/* Hero ohne Info-Leiste: Foto bis zum unteren Rand, kein leerer Streifen */
+@media (min-width: 1101px) {
+  .v3 .held-seite.held-start { padding-bottom: 72px; }
+  .v3 .held-seite.held-start .held-foto { bottom: 0; }
+}

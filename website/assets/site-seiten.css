@@ -1,0 +1,143 @@
+/* PZP · Bausteine der fertigen Website (Karriere, Stellen, Leistungsseiten, Kanzlei, Kontakt).
+   Lädt nach site-v3.css. Gilt nur für die Ausgabe aus src/final.py, die Entwürfe bleiben unberührt.
+   Grundsätze aus Variante 3: eckige Boxen, senkrechter Strich statt waagerechter Linien, Serife nur in Überschriften. */
+
+/* ------------------------------------------------ Seitenkopf: kompakt (ohne Foto) und quer (Foto unter dem Text) */
+.held-kompakt .held-unter-in, .held-quer .held-unter-in { grid-template-columns: minmax(0, 1fr); }
+.held-kompakt { padding-bottom: 56px; }
+.held-kompakt .held-unter-text { padding: 16px 0 0; max-width: 62rem; }
+.held-quer .held-unter-text { padding: 16px 0 12px; max-width: 62rem; }
+.held-quer .held-unter-foto { min-height: 0; aspect-ratio: 21 / 9; }
+@media (max-width: 1100px) { .held-quer .held-unter-foto { aspect-ratio: 16 / 9; } }
+.fakten { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.fakten li { padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 2px; font-size: .95rem; font-weight: 500; }
+
+/* ------------------------------------------------ Startseite ohne Unterseiten: Karten und Themen ohne Verweis */
+.karte-ruhig { padding-right: clamp(28px, 3.2vw, 48px); }
+.v3 .tag.tag-ruhig, .v3 [data-bg] .tag.tag-ruhig { min-height: 36px; padding: 5px 14px; border-color: rgba(16,16,17,.2); }
+.v3 [data-bg] .tag.tag-ruhig:hover { background: transparent; color: var(--dunkel); border-color: rgba(16,16,17,.2); }
+
+/* ------------------------------------------------ Text in zwei Spalten: Überschrift links, Fließtext rechts */
+.spalten { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 64px; align-items: start; }
+.spalten > .gross-h2 { margin: 0; }
+@media (min-width: 901px) { .spalten > .gross-h2 { position: sticky; top: 132px; } }
+.spalten-text p { font-size: 1.1rem; max-width: 40em; }
+.spalten-text > :last-child { margin-bottom: 0; }
+.spalten-text .textlink { margin-top: 28px; }
+.nach-text { margin-top: clamp(40px, 5vw, 72px); }
+.aufzaehlung strong { font-weight: 600; }
+.spalten-text .aufzaehlung li, .aufzaehlung.zweispaltig li { font-size: 1.05rem; }
+.aufzaehlung.zweispaltig { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+.aufzaehlung.zweispaltig li:first-child { border-top: 1px solid var(--trenn); }
+.kinder + .aufzaehlung, .aufzaehlung + .kinder { margin-top: clamp(32px, 4vw, 56px); }
+
+/* Karten */
+.v2 .karten-h2 { font-size: clamp(1.5rem, 1.2rem + .9vw, 2rem); margin-bottom: 14px; }
+.karte .karte-h { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem); letter-spacing: -.01em; margin-bottom: 20px; }
+.karte-breit { grid-column: span 2; }
+a.karte-ziel { text-decoration: none; }
+.karte address, .karte .zeiten { line-height: 1.7; }
+.stelle-fakt { margin: 0 0 12px; padding-right: 56px; font-size: .9rem; font-weight: 600; }
+.stellenkarte h3 { font-size: clamp(1.35rem, 1.15rem + .6vw, 1.7rem); hyphens: auto; }
+.kultur-bild { min-height: 260px; }
+.stelle-spalten .aufzaehlung li { font-size: 1.02rem; }
+
+/* Weitere Themen */
+.weiter { margin-top: clamp(40px, 5vw, 72px); }
+.w > .weiter:first-child { margin-top: 0; }
+.v2 .weiter-h { font-family: var(--schrift); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; margin-bottom: 14px; }
+.weiter .tags { padding-top: 0; }
+.mitte-ctas { justify-content: center; margin-top: 0; }
+
+/* Rechtsgebiete */
+.gebiete { display: grid; gap: var(--gap); }
+.gebiet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; padding: clamp(26px, 3vw, 44px); background: rgba(255,255,255,.42); border: 1px solid rgba(16,16,17,.14); border-radius: var(--r); }
+.gebiet h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); margin-bottom: 14px; }
+.gebiet p { margin: 0; color: var(--grau); }
+.gebiet .aufzaehlung { margin: 0; }
+
+/* Werte */
+.werte-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.v2 .wkarte-h { font-size: clamp(1.4rem, 1.15rem + .8vw, 1.9rem); font-weight: 500; margin: 0 0 12px; }
+
+/* Chronik */
+.zeit li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid var(--trenn); }
+.zeit li:first-child { border-top: 0; padding-top: 0; }
+.zeit-jahr { font-family: var(--serif); font-size: 1.7rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.zeit-leer::before { content: ""; display: block; width: 12px; height: 12px; margin: 9px 0 0 4px; border: 1.5px solid currentColor; transform: rotate(45deg); }
+.zeit h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.zeit p { margin: 0; max-width: 40em; }
+
+/* ------------------------------------------------ Formulare (Bewerbung, Erstgespräch) */
+.form-zeile { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.form-text .gross { margin-bottom: 32px; }
+.v3 .kontakt-wege { display: grid; gap: 16px; margin: 0; }
+.v3 .kontakt-wege div, .v3 .kontakt-wege div:first-child { border: 0; border-left: 3px solid var(--gelb); padding: 2px 0 2px 16px; }
+.kw-text { font-size: clamp(1.25rem, 1rem + .8vw, 1.7rem); font-weight: 500; letter-spacing: -.02em; }
+.form-box { padding: clamp(22px, 3vw, 44px); background: var(--box); border: 1px solid var(--box-rand); border-radius: var(--r); }
+.form { display: grid; gap: 20px; color-scheme: dark; }
+.feld { display: grid; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.feld label, .feld legend { padding: 0; font-weight: 600; font-size: .98rem; }
+.optional { font-weight: 400; color: var(--grau); }
+.pflicht { color: var(--gelb); }
+.feld input:not([type="radio"]):not([type="file"]), .feld select, .feld textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; background: rgba(255,255,255,.06); color: var(--weiss);
+  border: 1px solid rgba(255,255,255,.5); border-radius: 2px; font: inherit;
+}
+.feld textarea { resize: vertical; min-height: 132px; }
+.feld select option { background: var(--weiss); color: var(--dunkel); }
+.feld input:hover, .feld select:hover, .feld textarea:hover { border-color: var(--weiss); }
+.feld-reihe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.feld.wahl { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.feld.wahl legend { width: 100%; margin-bottom: 2px; }
+.feld.wahl label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.feld.wahl input { width: 20px; height: 20px; margin: 0; accent-color: var(--gelb); }
+.feld input[type="file"] { max-width: 100%; font: inherit; font-size: .95rem; color: var(--grau); }
+.feld input[type="file"]::file-selector-button { min-height: 44px; margin-right: 14px; padding: 8px 16px; background: transparent; color: var(--weiss); border: 1px solid rgba(255,255,255,.5); border-radius: 2px; font: inherit; font-weight: 600; cursor: pointer; }
+.feld input[type="file"]::file-selector-button:hover { border-color: var(--gelb); }
+.feld-hinweis { font-size: .9rem; color: var(--grau); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-recht { margin: 0; font-size: .92rem; color: var(--grau); }
+.form-recht a { color: var(--weiss); }
+.form button.pill { justify-self: start; font-family: inherit; cursor: pointer; }
+.form button.pill[disabled] { opacity: .6; cursor: progress; }
+.form-status { margin: 0; padding: 4px 0 4px 16px; border-left: 4px solid var(--gelb); font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status[data-art="fehler"] { border-left-color: #ff9d94; }
+.form-status:focus { outline: none; }
+
+/* ------------------------------------------------ Breiten */
+@media (max-width: 1100px) {
+  .karte-breit { grid-column: auto; }
+  .form-zeile { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .spalten, .gebiet, .werte-raster, .aufzaehlung.zweispaltig { grid-template-columns: minmax(0, 1fr); }
+  .aufzaehlung.zweispaltig li + li:nth-child(2) { border-top: 1px solid var(--trenn); }
+}
+@media (max-width: 640px) {
+  .feld-reihe { grid-template-columns: minmax(0, 1fr); }
+  .karte-ruhig { padding-top: 28px; }
+  .zeit li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .zeit-leer { display: none; }
+  .form button.pill { justify-self: stretch; }
+}
+
+/* (m/w/d) als eigene kleine Zeile unter dem Stellentitel, damit es nie allein in der großen Schrift umbricht */
+.mwd-klein { display: block; margin-top: .5em; font-family: var(--schrift); font-size: clamp(1rem, .9rem + .3vw, 1.2rem); font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+.stellenkarte .mwd-klein { margin-top: .35em; font-size: .95rem; }
+.stellenkarte .ohne { font-style: normal; }
+/* Karten ohne Pfeil brauchen rechts keinen Platz dafür */
+.karte-klein:not(:has(.eck-pfeil)) h3 { padding-right: 0; }
+/* Gelbe Karten: Text immer dunkel, auch auf Creme (dort färbt Variante 3 Kartentext sonst grau) */
+.v3 .karte-gelb p, .v3 [data-bg] .karte.karte-gelb p { color: var(--dunkel); }
+
+/* Überschrift in der schmalen linken Spalte etwas kleiner, damit sie in zwei Zeilen passt */
+@media (min-width: 901px) { .spalten > .gross-h2 { font-size: clamp(1.9rem, 1.1rem + 1.9vw, 3.1rem); } }
+/* Handy: lange Wörter im Fließtext trennen, statt sie allein in eine Zeile zu schieben */
+@media (max-width: 640px) { .held-unter .lead, .spalten-text p, .karte-klein p, .gebiet p, .zeit p, .aufzaehlung li { hyphens: auto; } }
+/* Sehr schmale Handys: Formularfelder dürfen ihre Spalte nicht aufweiten */
+.form, .form > *, .form-box { min-width: 0; }
+.form { grid-template-columns: minmax(0, 1fr); }
+.feld { grid-template-columns: minmax(0, 1fr); }
+.feld input[type="file"] { width: 100%; min-width: 0; }

@@ -38,4 +38,34 @@
     menue.addEventListener("click", (ev) => { if (ev.target === menue) menue.close(); });
     menue.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => menue.close()));
   }
+
+  // Formulare (Bewerbung, Erstgespräch): senden ohne Seitenwechsel, Rückmeldung unter dem Knopf.
+  // Ohne JavaScript schickt der Browser das Formular normal ab und senden.php antwortet mit einer eigenen Seite.
+  document.querySelectorAll("form[data-form]").forEach((form) => {
+    const status = form.querySelector(".form-status");
+    const knopf = form.querySelector("button[type=submit]");
+    const melde = (art, text) => { status.dataset.art = art; status.textContent = text; };
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const datei = form.querySelector("input[type=file]");
+      if (datei && datei.files[0] && datei.files[0].size > 10 * 1024 * 1024) {
+        melde("fehler", "Die Datei ist größer als 10 MB. Bitte wähle eine kleinere Datei."); status.focus(); return;
+      }
+      knopf.disabled = true;
+      melde("", "Wird gesendet …");
+      try {
+        if (document.body.hasAttribute("data-vorschau")) throw new Error("Vorschau: Das Formular wird erst auf dem Server der Kanzlei angeschlossen. Es wurde nichts gesendet.");
+        const antwort = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const daten = await antwort.json().catch(() => ({}));
+        if (!antwort.ok || !daten.ok) throw new Error(daten.fehler || form.dataset.fehler);
+        form.reset();
+        melde("ok", form.dataset.danke);
+      } catch (fehler) {
+        melde("fehler", fehler instanceof TypeError ? form.dataset.fehler : fehler.message);
+      } finally {
+        knopf.disabled = false;
+        status.focus();
+      }
+    });
+  });
 })();
