@@ -135,9 +135,15 @@ a.karte-ziel { text-decoration: none; }
 /* Überschrift in der schmalen linken Spalte etwas kleiner, damit sie in zwei Zeilen passt */
 @media (min-width: 901px) { .spalten > .gross-h2 { font-size: clamp(1.9rem, 1.1rem + 1.9vw, 3.1rem); } }
 /* Handy: lange Wörter im Fließtext trennen, statt sie allein in eine Zeile zu schieben */
-@media (max-width: 640px) { .held-unter .lead, .spalten-text p, .karte-klein p, .gebiet p, .zeit p, .aufzaehlung li { hyphens: auto; } }
+@media (max-width: 640px) { .held-unter .lead, .spalten-text p, .karte-klein p, .gebiet p, .zeit p { hyphens: auto; } }
 /* Sehr schmale Handys: Formularfelder dürfen ihre Spalte nicht aufweiten */
 .form, .form > *, .form-box { min-width: 0; }
 .form { grid-template-columns: minmax(0, 1fr); }
 .feld { grid-template-columns: minmax(0, 1fr); }
 .feld input[type="file"] { width: 100%; min-width: 0; }
+/* Rechtstexte: lange Adressen und Wörter umbrechen, statt die Seite zu verbreitern */
+.rtext { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .text h1, .text h2, .text h3 { hyphens: auto; overflow-wrap: anywhere; } }
+/* Sehr schmale Handys: lange Wörter in der Hauptüberschrift trennen, statt über den Rand zu laufen */
+@media (max-width: 380px) { h1 { hyphens: auto; overflow-wrap: break-word; } }
+@media (max-width: 380px) { main li, main p, main h2, main h3 { hyphens: auto; overflow-wrap: break-word; min-width: 0; } }

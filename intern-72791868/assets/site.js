@@ -36,7 +36,17 @@
     menue.querySelector(".menue-zu").addEventListener("click", () => menue.close());
     menue.addEventListener("close", () => { auf.setAttribute("aria-expanded", "false"); auf.focus(); });
     menue.addEventListener("click", (ev) => { if (ev.target === menue) menue.close(); });
-    menue.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => menue.close()));
+    // Sprungmarken auf derselben Seite: Menü schließen und erst danach zum Abschnitt springen
+    menue.querySelectorAll("a[href*='#']").forEach((a) => a.addEventListener("click", (ev) => {
+      const ziel = new URL(a.href);
+      if (ziel.pathname !== location.pathname) return;
+      const abschnitt = document.getElementById(ziel.hash.slice(1));
+      menue.close();
+      if (!abschnitt) return;
+      ev.preventDefault();
+      history.pushState(null, "", ziel.hash);
+      requestAnimationFrame(() => abschnitt.scrollIntoView());
+    }));
   }
 
   // Formulare (Bewerbung, Erstgespräch): senden ohne Seitenwechsel, Rückmeldung unter dem Knopf.

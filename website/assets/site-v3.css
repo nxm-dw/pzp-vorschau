@@ -77,3 +77,5 @@
   .v3 .held-seite.held-start { padding-bottom: 72px; }
   .v3 .held-seite.held-start .held-foto { bottom: 0; }
 }
+/* Tablet: Logo, Knopf „Erstgespräch“ und Menü passen nicht nebeneinander, der Knopf steht dann im Menü */
+@media (min-width: 641px) and (max-width: 860px) { .v3 .kopf-cta { display: none; } .v3 .menue-knopf { margin-left: auto; } }
