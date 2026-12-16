@@ -147,3 +147,6 @@ a.karte-ziel { text-decoration: none; }
 /* Sehr schmale Handys: lange Wörter in der Hauptüberschrift trennen, statt über den Rand zu laufen */
 @media (max-width: 380px) { h1 { hyphens: auto; overflow-wrap: break-word; } }
 @media (max-width: 380px) { main li, main p, main h2, main h3 { hyphens: auto; overflow-wrap: break-word; min-width: 0; } }
+
+/* Startseite, Einleitung mit zwei Absätzen im Wortlaut des Kunden: etwas kleiner, damit die Karte nicht höher als die Bilder daneben wird */
+.b-zusammen .textkarte .gross:not(:only-of-type) { font-size: clamp(1.08rem, .98rem + .34vw, 1.28rem); line-height: 1.5; }
