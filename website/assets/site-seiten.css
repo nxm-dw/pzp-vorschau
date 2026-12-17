@@ -150,3 +150,6 @@ a.karte-ziel { text-decoration: none; }
 
 /* Startseite, Einleitung mit zwei Absätzen im Wortlaut des Kunden: etwas kleiner, damit die Karte nicht höher als die Bilder daneben wird */
 .b-zusammen .textkarte .gross:not(:only-of-type) { font-size: clamp(1.08rem, .98rem + .34vw, 1.28rem); line-height: 1.5; }
+
+/* Auswahlfeld: eigener Pfeil mit Abstand zum Rand (der Browser-Pfeil klebte rechts an der Kante) */
+.feld select { appearance: none; -webkit-appearance: none; padding-right: 48px; background-repeat: no-repeat; background-position: right 18px center; background-size: 14px 9px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); text-overflow: ellipsis; }
